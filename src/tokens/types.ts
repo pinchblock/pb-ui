@@ -138,6 +138,8 @@ export interface SharedTokens {
   fontScale: number
   /** Global spacing multiplier; scales paddings, gaps, control heights. */
   density: number
+  /** Extra multiplier a dense surface applies on top of `density`. */
+  densityCompact: number
   fontSans: string
   fontDisplay: string
   fontMono: string

@@ -20,7 +20,7 @@ import { cn } from "../../lib/cn.ts"
  *       <DialogTitle>Title</DialogTitle>
  *       <DialogDescription>Supporting copy.</DialogDescription>
  *     </DialogHeader>
- *     ...body...
+ *     <DialogBody>...long or dense content scrolls here...</DialogBody>
  *     <DialogFooter>
  *       <DialogClose render={<Button variant="secondary" />}>Cancel</DialogClose>
  *     </DialogFooter>
@@ -70,10 +70,22 @@ export const dialogPopupVariants = cva(
         sm: "sm:max-w-sm",
         md: "sm:max-w-lg",
         lg: "sm:max-w-2xl",
+        /* Tables, previews and two-column forms. */
+        xl: "sm:max-w-4xl",
+        /* Week grids and wide data; pair with DialogBody so the body scrolls. */
+        "2xl": "sm:max-w-6xl",
+        /* Editors: the whole viewport inside the backdrop's margin. */
+        full: "h-full sm:max-w-none",
+      },
+      density: {
+        default: "",
+        /* Tighter paddings, gaps and controls on pointer layouts; phones keep their size. */
+        compact: "density-compact",
       },
     },
     defaultVariants: {
       size: "md",
+      density: "default",
     },
   },
 )
@@ -93,6 +105,7 @@ export interface DialogPopupProps
 export function DialogPopup({
   className,
   size,
+  density,
   showClose = true,
   children,
   ...props
@@ -102,7 +115,7 @@ export function DialogPopup({
       <BaseDialog.Backdrop className={dialogBackdropClassName} />
       <BaseDialog.Viewport className={dialogViewportClassName}>
         <BaseDialog.Popup
-          className={cn(dialogPopupVariants({ size }), className)}
+          className={cn(dialogPopupVariants({ size, density }), className)}
           {...props}
         >
           {children}
@@ -128,6 +141,25 @@ export function DialogHeader({ className, ...props }: React.ComponentProps<"div"
   return (
     <div
       className={cn("flex flex-col gap-1.5 text-center sm:text-left", className)}
+      {...props}
+    />
+  )
+}
+
+/**
+ * The scrolling region between DialogHeader and DialogFooter. Without it the
+ * whole popup scrolls; with it the title and the actions stay in view while a
+ * long or dense body scrolls beneath them. The negative margins hand the
+ * popup's padding to the scroller, so the scrollbar sits at the edge and
+ * focus rings on the first and last fields are not clipped.
+ */
+export function DialogBody({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      className={cn(
+        "-mx-6 -my-1 min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 py-1",
+        className,
+      )}
       {...props}
     />
   )

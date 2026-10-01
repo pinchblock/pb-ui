@@ -58,6 +58,8 @@ function build(): string {
   lines.push(`  --radius: ${shared.radius};`)
   lines.push(`  --font-scale: ${shared.fontScale};`)
   lines.push(`  --density: ${shared.density};`)
+  lines.push(`  /* Applied by .density-compact on top of --density (dense dialogs, sheets). */`)
+  lines.push(`  --density-compact: ${shared.densityCompact};`)
   lines.push(`  /* Scales every Tailwind spacing utility (p-*, gap-*, h-*, size-*). */`)
   lines.push(`  --spacing: calc(0.25rem * var(--density));`)
   lines.push(``)

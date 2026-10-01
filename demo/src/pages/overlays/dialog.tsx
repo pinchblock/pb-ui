@@ -12,6 +12,7 @@ import {
   Toaster,
 } from "@pinchblock/ui"
 import { CodeBlock, ExampleBlock, PageIntro, Showcase, VariantRow } from "../../sink/showcase.tsx"
+import { ScrollingBodyDialog, WideDialog } from "./dialog-wide.tsx"
 
 export default function DialogPage() {
   return (
@@ -24,7 +25,7 @@ export default function DialogPage() {
 
       <Showcase
         title="Sizes"
-        hint="sm for a single decision, md (default) for content, lg for dense layouts. Narrow the window and reopen to see the bottom-sheet presentation."
+        hint="sm for a single decision, md (default) for content, lg for dense layouts, xl for tables and two-column forms, 2xl for week grids, full for editors. Narrow the window and reopen to see the bottom-sheet presentation."
       >
         <VariantRow>
           <Dialog>
@@ -84,6 +85,29 @@ export default function DialogPage() {
               </DialogFooter>
             </DialogPopup>
           </Dialog>
+
+          <WideDialog label="Extra large (xl)" size="xl" />
+          <WideDialog label="Wide (2xl)" size="2xl" />
+          <WideDialog label="Full screen (full)" size="full" />
+        </VariantRow>
+      </Showcase>
+
+      <Showcase
+        title="Scrolling body"
+        hint="Wrap the content in DialogBody and only it scrolls; the title and the actions stay in view. Without DialogBody the whole dialog scrolls."
+      >
+        <VariantRow>
+          <ScrollingBodyDialog />
+        </VariantRow>
+      </Showcase>
+
+      <Showcase
+        title="Density"
+        hint='density="compact" tightens paddings, gaps and control heights by --density-compact on top of the global density knob, for coach data surfaces. Phones keep the default size so tap targets stay 40px. The same class, density-compact, works on any surface.'
+      >
+        <VariantRow>
+          <WideDialog label="2xl, default density" size="2xl" />
+          <WideDialog label="2xl, compact" size="2xl" density="compact" />
         </VariantRow>
       </Showcase>
 
@@ -129,7 +153,7 @@ export default function DialogPage() {
       <CodeBlock
         code={`
 import {
-  Dialog, DialogTrigger, DialogPopup, DialogHeader,
+  Dialog, DialogTrigger, DialogPopup, DialogHeader, DialogBody,
   DialogTitle, DialogDescription, DialogFooter, DialogClose,
   Button,
 } from "@pinchblock/ui"
@@ -147,6 +171,13 @@ import {
     </DialogFooter>
   </DialogPopup>
 </Dialog>
+
+// Wide and dense: the body scrolls, the header and footer stay.
+<DialogPopup size="2xl" density="compact">
+  <DialogHeader>...</DialogHeader>
+  <DialogBody><WeekGrid /></DialogBody>
+  <DialogFooter>...</DialogFooter>
+</DialogPopup>
 `}
       />
 

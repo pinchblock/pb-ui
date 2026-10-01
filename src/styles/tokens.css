@@ -20,6 +20,8 @@
   --radius: 0.375rem;
   --font-scale: 1;
   --density: 1;
+  /* Applied by .density-compact on top of --density (dense dialogs, sheets). */
+  --density-compact: 0.75;
   /* Scales every Tailwind spacing utility (p-*, gap-*, h-*, size-*). */
   --spacing: calc(0.25rem * var(--density));
 

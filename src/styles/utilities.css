@@ -104,3 +104,16 @@
 @utility animate-progress-indeterminate {
   animation: pb-progress-sweep calc(var(--duration-slower) * 3) var(--ease-in-out) infinite;
 }
+
+/*
+ * Dense surfaces: coach data dialogs, wide side panels, tables. Tightens
+ * every spacing utility inside (paddings, gaps, control heights) by
+ * --density-compact on top of the global --density knob. Pointer layouts
+ * only: below 641px the tap-target floor in base.css also reads --spacing,
+ * so phones keep their comfortable size.
+ */
+@utility density-compact {
+  @media (min-width: 641px) {
+    --spacing: calc(0.25rem * var(--density) * var(--density-compact));
+  }
+}

@@ -9,6 +9,7 @@ export const shared: SharedTokens = {
   radius: "0.375rem" /* 6px: the general corner; buttons are fully rounded */,
   fontScale: 1,
   density: 1,
+  densityCompact: 0.75,
   fontSans:
     'InterVariable, Inter, Arial, Helvetica, "Helvetica Neue", system-ui, sans-serif',
   fontDisplay:

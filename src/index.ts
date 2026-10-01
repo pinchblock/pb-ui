@@ -79,6 +79,7 @@ export { Textarea, textareaVariants, type TextareaProps } from "./components/ui/
 export { ConfirmDialog, useConfirm, type ConfirmDialogProps, type ConfirmOptions } from "./components/ui/confirm-dialog.tsx"
 export {
   Dialog,
+  DialogBody,
   DialogClose,
   DialogDescription,
   DialogFooter,

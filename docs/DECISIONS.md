@@ -3,6 +3,25 @@
 Autonomous calls made while Jaak is away, newest first. Read this
 after a gap; challenge anything, everything here is reversible.
 
+## 2026-10-01 (v0.4.11: larger and denser dialogs)
+
+- Coach surfaces outgrew lg (42rem): plan previews, accounting tables and
+  the six-week block grid were overriding widths in pb-app. DialogPopup
+  gains xl (56rem, tables and two-column forms), 2xl (72rem, a six-week
+  grid fits at 1280px and up) and full (the viewport inside the
+  backdrop margin, for editors). Phones keep the bottom sheet.
+- DialogBody is the scrolling region between header and footer, as
+  SheetBody already was, so the title and the actions stay in view.
+  Without it the whole dialog still scrolls; nothing existing changes.
+- Density is per surface now, not only global: `density-compact`
+  re-derives --spacing as --density x --density-compact (0.75), so a
+  dense dialog still follows the user's global knob. It applies from
+  641px up only, because the phone tap-target floor reads --spacing too.
+  DialogPopup and SheetPopup take density="compact"; any surface can use
+  the class.
+- SheetPopup gains size md (default, unchanged), lg and xl for side
+  panels; bottom sheets scale the same steps from 2xl.
+
 ## 2026-09-09 (the landing plan lives here)
 
 - docs/LANDING.md is the canonical plan and status for the landing

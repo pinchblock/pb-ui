@@ -77,19 +77,19 @@ export const sheetPopupVariants = cva(
     variants: {
       side: {
         right: cn(
-          "h-full w-full max-w-md border-l border-border",
+          "h-full w-full border-l border-border",
           "[transform:translateX(var(--drawer-swipe-movement-x))]",
           "data-starting-style:[transform:translateX(100%)]",
           "data-ending-style:[transform:translateX(100%)]",
         ),
         left: cn(
-          "h-full w-full max-w-md border-r border-border",
+          "h-full w-full border-r border-border",
           "[transform:translateX(var(--drawer-swipe-movement-x))]",
           "data-starting-style:[transform:translateX(-100%)]",
           "data-ending-style:[transform:translateX(-100%)]",
         ),
         bottom: cn(
-          "w-full max-w-2xl rounded-t-2xl border-t border-border",
+          "w-full rounded-t-2xl border-t border-border",
           /* Device inset, not a design value: keeps footers above the iOS home bar. */
           "pb-[env(safe-area-inset-bottom,0px)]",
           "[transform:translateY(var(--drawer-swipe-movement-y))]",
@@ -97,6 +97,29 @@ export const sheetPopupVariants = cva(
           "data-ending-style:[transform:translateY(100%)]",
         ),
       },
+      size: {
+        md: "",
+        lg: "",
+        xl: "",
+      },
+      density: {
+        default: "",
+        /* Tighter paddings, gaps and controls on pointer layouts; phones keep their size. */
+        compact: "density-compact",
+      },
+    },
+    compoundVariants: [
+      { side: ["left", "right"], size: "md", className: "max-w-md" },
+      /* Work panels that edit a list (the session editor beside a week grid). */
+      { side: ["left", "right"], size: "lg", className: "max-w-xl" },
+      { side: ["left", "right"], size: "xl", className: "max-w-3xl" },
+      { side: "bottom", size: "md", className: "max-w-2xl" },
+      { side: "bottom", size: "lg", className: "max-w-4xl" },
+      { side: "bottom", size: "xl", className: "max-w-6xl" },
+    ],
+    defaultVariants: {
+      size: "md",
+      density: "default",
     },
   },
 )
@@ -111,7 +134,14 @@ export interface SheetPopupProps
  * Sheet surface. Renders Portal, Backdrop and Viewport; the bottom variant
  * gets a swipe handle automatically.
  */
-export function SheetPopup({ className, side: sideProp, children, ...props }: SheetPopupProps) {
+export function SheetPopup({
+  className,
+  side: sideProp,
+  size,
+  density,
+  children,
+  ...props
+}: SheetPopupProps) {
   const contextSide = React.useContext(SheetSideContext)
   const side = sideProp ?? contextSide
   return (
@@ -126,7 +156,7 @@ export function SheetPopup({ className, side: sideProp, children, ...props }: Sh
         )}
       />
       <Drawer.Viewport className={sheetViewportVariants({ side })}>
-        <Drawer.Popup className={cn(sheetPopupVariants({ side }), className)} {...props}>
+        <Drawer.Popup className={cn(sheetPopupVariants({ side, size, density }), className)} {...props}>
           {side === "bottom" && (
             <div
               aria-hidden

@@ -5,7 +5,7 @@ export const group: SinkGroup = {
   slug: "overlays",
   label: "Overlays",
   pages: [
-    { id: "dialog", label: "Dialog", description: "Modal task surface: sm/md/lg sizes, bottom-sheet presentation under sm.", load: () => import("./dialog.tsx") },
+    { id: "dialog", label: "Dialog", description: "Modal task surface: sm to 2xl and full sizes, compact density, a scrolling body, bottom-sheet presentation under sm.", load: () => import("./dialog.tsx") },
     { id: "sheet", label: "Sheet", description: "Edge panels on the Base UI Drawer: right/bottom/left, swipe to dismiss, pinned header and footer.", load: () => import("./sheet.tsx") },
     { id: "popover", label: "Popover", description: "Anchored non-modal popup: optional arrow, full positioner control.", load: () => import("./popover.tsx") },
     { id: "dropdown-menu", label: "Dropdown menu", description: "Overflow action menus: icons, checkbox and radio items, destructive items.", load: () => import("./dropdown-menu.tsx") },

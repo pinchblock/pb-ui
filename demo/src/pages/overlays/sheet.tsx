@@ -12,6 +12,7 @@ import {
   SheetFooter,
   SheetHeader,
   SheetPopup,
+  type SheetPopupProps,
   SheetTitle,
   SheetTrigger,
   Textarea,
@@ -85,6 +86,39 @@ function LogSessionSheet() {
   )
 }
 
+/** A right sheet holding a session's items, to compare sizes and density. */
+function SizedSheet({
+  label,
+  size,
+  density,
+}: {
+  label: string
+  size: SheetPopupProps["size"]
+  density?: SheetPopupProps["density"]
+}) {
+  return (
+    <Sheet side="right">
+      <SheetTrigger render={<Button variant="secondary" />}>{label}</SheetTrigger>
+      <SheetPopup size={size} density={density}>
+        <SheetHeader>
+          <SheetTitle>Day 1: Max strength</SheetTitle>
+          <SheetDescription>Week 3 of 6</SheetDescription>
+        </SheetHeader>
+        <SheetBody className="space-y-4">
+          {["Back squat", "Bench press", "Pull-up"].map((exercise) => (
+            <Field key={exercise} label={exercise}>
+              <Input defaultValue="5 x 5 @ 80%" />
+            </Field>
+          ))}
+        </SheetBody>
+        <SheetFooter>
+          <SheetClose render={<Button variant="secondary" />}>Close</SheetClose>
+        </SheetFooter>
+      </SheetPopup>
+    </Sheet>
+  )
+}
+
 export default function SheetPage() {
   return (
     <div>
@@ -154,6 +188,18 @@ export default function SheetPage() {
               </SheetFooter>
             </SheetPopup>
           </Sheet>
+        </VariantRow>
+      </Showcase>
+
+      <Showcase
+        title="Sizes and density"
+        hint="Side panels are md (default, 28rem), lg (36rem) for editors beside a week grid, xl (48rem) for wide data. Bottom sheets scale the same steps from 2xl. density=compact tightens spacing on pointer layouts only."
+      >
+        <VariantRow>
+          <SizedSheet label="Medium (md)" size="md" />
+          <SizedSheet label="Large (lg)" size="lg" />
+          <SizedSheet label="Extra large (xl)" size="xl" />
+          <SizedSheet label="Large, compact" size="lg" density="compact" />
         </VariantRow>
       </Showcase>
 
