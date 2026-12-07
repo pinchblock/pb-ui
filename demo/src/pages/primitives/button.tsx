@@ -39,10 +39,22 @@ export default function ButtonPage() {
           <Button size="md">Medium</Button>
           <Button size="lg">Large</Button>
           <Button size="xl">Extra large</Button>
+          <Button size="2xl">Focus screen</Button>
           <Button size="icon" aria-label="Start session">
             <Play />
           </Button>
         </VariantRow>
+      </Showcase>
+
+      <Showcase
+        title="Fill on phone"
+        hint="fillOnPhone spans the row below 640px and returns to label width above it. One main action per screen in the athlete flow; a row of actions uses ActionBar."
+      >
+        <div className="max-w-sm">
+          <Button size="2xl" fillOnPhone>
+            Start session
+          </Button>
+        </div>
       </Showcase>
 
       <Showcase title="States">

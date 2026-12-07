@@ -12,11 +12,13 @@ export default function InputPage() {
         use="Use for any free-text or numeric entry; wrap in Field for label and error handling. For search boxes with clear and debounce, use SearchInput instead of rebuilding it here."
       />
 
-      <Showcase title="Sizes" hint="sm h-8, md h-9 (default), lg h-10.">
+      <Showcase title="Sizes" hint="sm h-8, md h-9 (default), lg h-10; xl h-12 and 2xl h-14 for focus screens.">
         <div className="max-w-sm space-y-3">
           <Input size="sm" placeholder="Small" />
           <Input placeholder="Medium (default)" />
           <Input size="lg" placeholder="Large" />
+          <Input size="xl" placeholder="Extra large" />
+          <Input size="2xl" placeholder="Focus screen" />
         </div>
       </Showcase>
 

@@ -338,3 +338,27 @@ so the brand swap still reaches the app. Inspiration: a desktop chat
 client whose panels are separated by hairlines rather than glow. The
 active tab underline is back on the brand colour by decision; pressed
 chips and segments stay neutral.
+
+## 2026-12-07: focus screens get a 56px size, a bottom bar and a keypad
+
+The athlete flow is being rebuilt around one step per screen, logged
+with one hand in the gym. Decisions (Jaak), all of them additions:
+
+- Controls on those screens are 56px: Button and IconButton `2xl`,
+  Input and NumberField `2xl` (with `xl`, 48px, in between). The older
+  sizes are untouched.
+- ActionBar is the bottom bar of a focus screen. It lays out its own
+  items across the width, which keeps the "buttons are as wide as
+  their label" rule intact at every call site: the bar stretches, the
+  buttons never do.
+- The ActionBar of the guided workout runner may be glass. This is the
+  one glass surface inside the authenticated app, allowed because step
+  content scrolls under the bar; cards and everything else stay solid.
+- `fillOnPhone` on Button is the written exception for the single main
+  action of a screen below 640px (Home's start button, a sheet's
+  confirm). One per screen, never a row, label width from 640px up.
+- NumberPad replaces the value rulers in the runner: steppers for small
+  changes, the keypad for typing, no system keyboard.
+
+GUARDRAILS.md carries the two rule changes; pb-app mirrors them in its
+web scope guide.

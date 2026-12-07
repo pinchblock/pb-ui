@@ -29,8 +29,14 @@ export default function IconButtonPage() {
         </VariantRow>
       </Showcase>
 
-      <Showcase title="Sizes and disabled" hint="md 36px, sm 32px, xs 24px.">
+      <Showcase title="Sizes and disabled" hint="2xl 56px and xl 48px for focus screens; md 36px, sm 32px, xs 24px.">
         <VariantRow>
+          <IconButton aria-label="Session settings" variant="secondary" size="2xl">
+            <Gear />
+          </IconButton>
+          <IconButton aria-label="Session settings" variant="secondary" size="xl">
+            <Gear />
+          </IconButton>
           <IconButton aria-label="Session settings" variant="secondary" size="md">
             <Gear />
           </IconButton>

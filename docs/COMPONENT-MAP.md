@@ -108,6 +108,8 @@ Everything the audits surfaced that v0.1 intentionally does not cover.
 - DangerZone: settings account-deletion pattern (destructive card + typed confirmation); composes from Card + Field + ConfirmDialog, formalize in v0.2.
 - OTP/invite-code input: waitlist invite codes and the REF-009 invitation flow; Base UI ships otp-field so this is cheap once the invitation policy is decided.
 - SHIPPED in v0.2.0: NumberField (Base UI number-field; kg/EUR Intl formats, optional scrub area).
+- SHIPPED in v0.4.12: focus-screen sizes for the athlete flow rebuild. Button `2xl` (56px) and `fillOnPhone`, IconButton `xl`/`2xl`, Input and NumberField `xl`/`2xl`; NumberField forwards `inputMode` and `onInputClick` so the system keyboard can stay closed.
+- SHIPPED in v0.4.12: ActionBar/ActionBarItem, the bottom bar of the guided workout runner (Back, Pause, Done); solid or glass, owns its own full-width layout. NumberPad, the in-app keypad for reps, weight and minutes; replaces the runner's value rulers.
 - Notification center panel: NotificationsBell's 15-type dropdown deserves a real panel; waits on the push/realtime notification design pass, compose from Popover + ListRow meanwhile.
 - PR/celebration full-screen moment: pbPending hints at PR confirmation flows; Rive at app level per PLAN, the system supplies the surface and motion tokens.
 - Onboarding carousel: mobile2 handoff explicitly defers onboarding designs; build alongside the M6 onboarding milestone.

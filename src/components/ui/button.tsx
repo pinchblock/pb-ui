@@ -39,6 +39,8 @@ export const buttonVariants = cva(
         md: "h-9 px-4 text-sm",
         lg: "h-10 px-6 text-sm",
         xl: "h-12 px-8 text-base",
+        /** 56px: the thumb-sized action of focus screens (workout runner, logging). */
+        "2xl": "h-14 px-8 text-base",
         icon: "size-9 max-sm:size-10",
         "icon-sm": "size-8 max-sm:size-10",
         "icon-xs": "size-6 max-sm:size-10",
@@ -46,6 +48,14 @@ export const buttonVariants = cva(
       /** Pill shape for marketing CTAs and chips-adjacent actions. */
       pill: {
         true: "rounded-full",
+      },
+      /**
+       * Fills the row below 640px and stays label-width above it. The
+       * guardrail's phone exception: one main action per screen, never a
+       * row of stretched buttons (use ActionBar for a row).
+       */
+      fillOnPhone: {
+        true: "max-sm:w-full",
       },
     },
     defaultVariants: {
@@ -67,6 +77,7 @@ export function Button({
   variant,
   size,
   pill,
+  fillOnPhone,
   loading = false,
   disabled,
   children,
@@ -76,7 +87,7 @@ export function Button({
     <BaseButton
       data-loading={loading || undefined}
       disabled={disabled || loading}
-      className={cn(buttonVariants({ variant, size, pill }), className)}
+      className={cn(buttonVariants({ variant, size, pill, fillOnPhone }), className)}
       {...props}
     >
       {loading && <CircleNotch aria-hidden className="animate-spin" />}

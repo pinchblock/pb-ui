@@ -32,6 +32,9 @@ export const iconButtonVariants = cva(
           "border border-border bg-transparent text-muted-foreground hover:border-border-strong hover:bg-muted hover:text-foreground",
       },
       size: {
+        /** 56px and 48px: focus-screen controls beside a 2xl or xl Button. */
+        "2xl": "size-14 [&_svg:not([class*='size-'])]:size-6",
+        xl: "size-12 [&_svg:not([class*='size-'])]:size-5",
         md: "size-9 max-sm:size-10 [&_svg:not([class*='size-'])]:size-4",
         sm: "size-8 max-sm:size-10 [&_svg:not([class*='size-'])]:size-4",
         xs: "size-6 max-sm:size-10 [&_svg:not([class*='size-'])]:size-3.5",

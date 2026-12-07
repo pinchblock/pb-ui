@@ -52,7 +52,10 @@ ignores the designer.
 
 - Glass (blur) is for PUBLIC marketing surfaces, headers, sheets and
   overlays only. Authenticated app cards stay solid. Light themes
-  collapse glass to solid automatically; do not fight it.
+  collapse glass to solid automatically; do not fight it. One carve-out
+  inside the app: the ActionBar of a focus screen (the guided workout
+  runner) may use `surface="glass"`, because step content scrolls under
+  it. No other authenticated surface takes glass through this.
 - Status semantics are fixed: destructive reads red, success green,
   warning amber, in every theme. Themes may not repaint them into brand
   colors.
@@ -93,8 +96,13 @@ ignores the designer.
   actions wraps rather than stretching. A column of choices that are
   really list items (a ghost button with `justify-start` and
   `text-left`) is a list, not a stretched button: use ListRow, or keep
-  the row styling until it is migrated. The sign-in card is the one
-  accepted full-width stack.
+  the row styling until it is migrated. Three accepted exceptions, and
+  no others: the sign-in card's full-width stack; ActionBar, which lays
+  out its own items across a focus screen (the items stretch, the call
+  site never does); and `fillOnPhone` on a Button, for the single main
+  action of a screen in the athlete flow below 640px. `fillOnPhone` is
+  one button per screen, never a row, and it returns to label width at
+  640px and up.
 
 ## Motion rules
 

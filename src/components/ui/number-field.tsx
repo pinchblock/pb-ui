@@ -35,6 +35,8 @@ export const numberFieldGroupVariants = cva(
         sm: "h-8",
         md: "h-9",
         lg: "h-10",
+        xl: "h-12",
+        "2xl": "h-14",
       },
     },
     defaultVariants: {
@@ -43,7 +45,7 @@ export const numberFieldGroupVariants = cva(
   },
 )
 
-/** Steppers hold a w-9 touch floor in sm/md and widen with lg. */
+/** Steppers hold a w-9 touch floor in sm/md and are square with the field from lg up. */
 export const numberFieldButtonVariants = cva(
   cn(
     "flex shrink-0 items-center justify-center text-muted-foreground select-none",
@@ -58,6 +60,8 @@ export const numberFieldButtonVariants = cva(
         sm: "w-9",
         md: "w-9",
         lg: "w-10",
+        xl: "w-12 [&_svg:not([class*='size-'])]:size-5",
+        "2xl": "w-14 [&_svg:not([class*='size-'])]:size-5",
       },
     },
     defaultVariants: {
@@ -70,6 +74,8 @@ const inputSizeClasses = {
   sm: "px-2 text-xs",
   md: "px-2.5 text-sm",
   lg: "px-3 text-sm",
+  xl: "px-3 text-base",
+  "2xl": "px-3 text-xl font-semibold",
 } as const
 
 export interface NumberFieldProps
@@ -88,6 +94,14 @@ export interface NumberFieldProps
    * unaffected. Off by default.
    */
   scrub?: boolean
+  /**
+   * Forwarded to the inner input. "none" keeps the system keyboard
+   * closed on touch devices so a NumberPad can take over; hardware
+   * keyboards and arrow keys still work.
+   */
+  inputMode?: React.HTMLAttributes<HTMLInputElement>["inputMode"]
+  /** Fires when the value itself is tapped or clicked (open a NumberPad here). */
+  onInputClick?: React.MouseEventHandler<HTMLInputElement>
 }
 
 export function NumberField({
@@ -97,6 +111,8 @@ export function NumberField({
   "aria-label": ariaLabel,
   "aria-invalid": ariaInvalid,
   scrub = false,
+  inputMode,
+  onInputClick,
   ...props
 }: NumberFieldProps) {
   return (
@@ -119,6 +135,8 @@ export function NumberField({
           placeholder={placeholder}
           aria-label={ariaLabel}
           aria-invalid={ariaInvalid}
+          inputMode={inputMode}
+          onClick={onInputClick}
           className={cn(
             "h-full w-full min-w-0 flex-1 bg-transparent text-center tabular-nums text-foreground",
             "placeholder:text-faint-foreground",

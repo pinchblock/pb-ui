@@ -16,11 +16,13 @@ export default function NumberFieldPage() {
         use="Use wherever a number is edited in small steps: sets, reps, weights, RPE. For free-form numbers without stepping (a phone number, a year), plain Input is enough. For bounded scales picked by feel, use Slider."
       />
 
-      <Showcase title="Sizes" hint="sm h-8, md h-9 (default), lg h-10, matching Input and Select. Steppers keep a w-9 touch target in sm/md and widen to w-10 in lg.">
+      <Showcase title="Sizes" hint="sm h-8, md h-9 (default), lg h-10, matching Input and Select; xl h-12 and 2xl h-14 for focus screens. Steppers are square with the field from lg up.">
         <div className="max-w-xs space-y-3">
           <NumberField size="sm" defaultValue={3} min={0} aria-label="Sets (small)" />
           <NumberField defaultValue={3} min={0} aria-label="Sets (medium)" />
           <NumberField size="lg" defaultValue={3} min={0} aria-label="Sets (large)" />
+          <NumberField size="xl" defaultValue={3} min={0} aria-label="Sets (extra large)" />
+          <NumberField size="2xl" defaultValue={3} min={0} aria-label="Sets (focus screen)" />
         </div>
       </Showcase>
 

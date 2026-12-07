@@ -66,6 +66,11 @@
       "sink": 0
     },
     {
+      "name": "CaretLeft",
+      "library": 3,
+      "sink": 1
+    },
+    {
       "name": "Sparkle",
       "library": 2,
       "sink": 2
@@ -81,11 +86,6 @@
       "sink": 3
     },
     {
-      "name": "CaretLeft",
-      "library": 3,
-      "sink": 0
-    },
-    {
       "name": "Chat",
       "library": 0,
       "sink": 3
@@ -94,6 +94,11 @@
       "name": "CheckCircle",
       "library": 3,
       "sink": 0
+    },
+    {
+      "name": "Pause",
+      "library": 2,
+      "sink": 1
     },
     {
       "name": "Users",
@@ -171,11 +176,6 @@
       "sink": 2
     },
     {
-      "name": "Pause",
-      "library": 2,
-      "sink": 0
-    },
-    {
       "name": "PhoneDisconnect",
       "library": 2,
       "sink": 0
@@ -222,6 +222,11 @@
     },
     {
       "name": "ArrowUpRight",
+      "library": 1,
+      "sink": 0
+    },
+    {
+      "name": "Backspace",
       "library": 1,
       "sink": 0
     },

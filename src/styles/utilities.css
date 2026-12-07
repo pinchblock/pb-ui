@@ -1,8 +1,8 @@
 /*
  * Registered utilities: the Pinchblock-specific vocabulary that plain
  * Tailwind does not have. Glass is for PUBLIC marketing surfaces,
- * headers, sheets and overlays only; authenticated app cards stay
- * solid (see docs/GUARDRAILS.md). In light themes --glass-filter is
+ * headers, sheets and overlays only, plus the ActionBar of a focus
+ * screen; authenticated app cards stay solid (see docs/GUARDRAILS.md). In light themes --glass-filter is
  * "none", collapsing glass to solid automatically.
  */
 

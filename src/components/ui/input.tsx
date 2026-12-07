@@ -27,6 +27,8 @@ export const inputVariants = cva(
         sm: "h-8 px-2.5 text-xs",
         md: "h-9 px-3 text-sm",
         lg: "h-10 px-3.5 text-sm",
+        xl: "h-12 px-4 text-base",
+        "2xl": "h-14 px-4 text-base",
       },
     },
     defaultVariants: {

@@ -65,6 +65,7 @@ export { Input, inputVariants, type InputProps } from "./components/ui/input.tsx
 export { Label, labelVariants, type LabelProps } from "./components/ui/label.tsx"
 export { MonthPicker, type MonthPickerProps } from "./components/ui/month-picker.tsx"
 export { NumberField, numberFieldButtonVariants, numberFieldGroupVariants, type NumberFieldProps } from "./components/ui/number-field.tsx"
+export { NumberPad, numberPadKeyVariants, type NumberPadProps } from "./components/ui/number-pad.tsx"
 export { OTPInput, otpInputCellVariants, otpInputVariants, type OTPInputProps } from "./components/ui/otp-input.tsx"
 export { RadioCard, radioCardVariants, type RadioCardProps } from "./components/ui/radio-card.tsx"
 export { Radio, RadioGroup, radioVariants, type RadioGroupProps, type RadioProps } from "./components/ui/radio-group.tsx"
@@ -239,6 +240,7 @@ export { IncomingCallBanner, type IncomingCallBannerProps } from "./components/c
 export { PreCallDeviceRow, PreCallPanel, type PreCallDeviceRowProps, type PreCallDeviceStatus, type PreCallPanelProps } from "./components/call/pre-call-panel.tsx"
 
 /* Layout and navigation */
+export { ActionBar, ActionBarItem, actionBarVariants, type ActionBarItemProps, type ActionBarProps } from "./components/action-bar.tsx"
 export { AppShell, type AppShellLayout, type AppShellProps } from "./components/app-shell.tsx"
 export {
   MobileTabBar,
