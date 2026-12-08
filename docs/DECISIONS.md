@@ -362,3 +362,21 @@ with one hand in the gym. Decisions (Jaak), all of them additions:
 
 GUARDRAILS.md carries the two rule changes; pb-app mirrors them in its
 web scope guide.
+
+## 2026-12-08: the training workspace's tab bar is two glass pills
+
+The athlete's phone frame was cut down to two destinations, Home and
+Explore, and the raised log button left the bar (logging outside the
+plan starts from Home). Decisions (Jaak), both additions to
+MobileTabBar:
+
+- `variant="pills"` draws two or three destinations as 52px pills with
+  the icon beside the label; the current one is filled (`bg-secondary`,
+  `text-primary`). The default `bar` variant, icon over label with the
+  optional raised action, is untouched and stays the coaching bar.
+- `surface="glass"` is the second glass carve-out inside the app, for
+  the same reason as the runner's ActionBar: the page scrolls under the
+  bar. It matches the native tab bar of the iPhone app.
+
+GUARDRAILS.md carries the rule change; pb-app mirrors it in its web
+scope guide.

@@ -18,6 +18,7 @@ import {
   AppShell,
   Button,
   Grow,
+  MobileTabBar,
   type NavItem,
   NavRail,
   type NavRailSection,
@@ -152,6 +153,24 @@ function PhoneShellDemo() {
   )
 }
 
+/* The training workspace: two destinations, so the bar is two pills on glass. */
+function PillTabBarDemo() {
+  return (
+    <PhoneFrame>
+      <div className="relative h-full overflow-y-auto bg-background pb-20">
+        <PhoneHome />
+        <PhoneHome />
+        <MobileTabBar
+          className="absolute"
+          items={[NAV[0]!, NAV[1]!]}
+          surface="glass"
+          variant="pills"
+        />
+      </div>
+    </PhoneFrame>
+  )
+}
+
 function DesktopShellDemo() {
   const stats = [
     { label: "Sessions this week", value: "4 / 5", note: "+1 vs last week" },
@@ -251,6 +270,15 @@ export default function AppShellPage() {
       >
         <div className="flex justify-center">
           <PhoneShellDemo />
+        </div>
+      </Showcase>
+
+      <Showcase
+        title="MobileTabBar: pills on glass"
+        hint='variant="pills" for two or three destinations: 52px pills, icon beside label, the current one filled. surface="glass" is the training workspace carve-out; content scrolls under the bar.'
+      >
+        <div className="flex justify-center">
+          <PillTabBarDemo />
         </div>
       </Showcase>
 

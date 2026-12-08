@@ -246,6 +246,7 @@ export {
   MobileTabBar,
   mobileTabBarFabVariants,
   mobileTabBarItemVariants,
+  mobileTabBarPillVariants,
   type MobileTabBarFab,
   type MobileTabBarProps,
 } from "./components/mobile-tab-bar.tsx"

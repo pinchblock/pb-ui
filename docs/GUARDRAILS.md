@@ -52,10 +52,11 @@ ignores the designer.
 
 - Glass (blur) is for PUBLIC marketing surfaces, headers, sheets and
   overlays only. Authenticated app cards stay solid. Light themes
-  collapse glass to solid automatically; do not fight it. One carve-out
-  inside the app: the ActionBar of a focus screen (the guided workout
-  runner) may use `surface="glass"`, because step content scrolls under
-  it. No other authenticated surface takes glass through this.
+  collapse glass to solid automatically; do not fight it. Two carve-outs
+  inside the app, both bottom bars that content scrolls under: the
+  ActionBar of a focus screen (the guided workout runner) and the
+  MobileTabBar of the training workspace may use `surface="glass"`. No
+  other authenticated surface takes glass through this.
 - Status semantics are fixed: destructive reads red, success green,
   warning amber, in every theme. Themes may not repaint them into brand
   colors.
