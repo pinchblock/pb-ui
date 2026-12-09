@@ -199,7 +199,7 @@ export function FullScreenTimer({
             )}
           >
             <AnimatedNumberGroup>
-              <AnimatedNumber value={minutes} format={{ minimumIntegerDigits: 2 }} />
+              <AnimatedNumber value={minutes} />
               <span aria-hidden>:</span>
               <AnimatedNumber value={seconds} format={{ minimumIntegerDigits: 2 }} />
             </AnimatedNumberGroup>

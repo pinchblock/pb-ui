@@ -407,3 +407,11 @@ main question on the screen. Decision (Jaak), an addition to Slider:
 
 - `size="lg"` draws a 28px thumb on an 8px track with more room above
   and below. The default `md` size is untouched for forms.
+
+## 2026-12-09: the full-screen timer reads 0:44, not 00:44
+
+The athlete flow prototype and every other clock in pb-app write a
+countdown as minutes without a leading zero ("0:44", "1:30"). The
+full-screen timer padded minutes to two digits, so the rest screen
+read "00:44" beside a "0:30" next step. Minutes are no longer padded;
+seconds still are.
