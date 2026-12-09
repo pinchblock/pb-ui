@@ -397,3 +397,13 @@ NumberField:
 
 The prototype draws the buttons as rounded squares; they are round here
 because buttons are always fully rounded (GUARDRAILS.md).
+
+## 2026-12-09: a large slider for the session effort question
+
+Testing the athlete flow, Jaak preferred the iPhone app's effort picker
+(a native slider with a large thumb) to the web's grid of ten buttons.
+The 16px thumb is too small to drag on a phone when the effort is the
+main question on the screen. Decision (Jaak), an addition to Slider:
+
+- `size="lg"` draws a 28px thumb on an 8px track with more room above
+  and below. The default `md` size is untouched for forms.

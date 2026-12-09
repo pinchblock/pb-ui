@@ -7,6 +7,7 @@ export default function SliderPage() {
   const [effort, setEffort] = useState(7)
   const [zone, setZone] = useState<readonly number[]>([120, 155])
   const [rpe, setRpe] = useState(8)
+  const [sessionEffort, setSessionEffort] = useState(5)
   return (
     <div>
       <PageIntro
@@ -46,6 +47,23 @@ export default function SliderPage() {
             max={200}
             value={zone}
             onValueChange={(value) => setZone(value as readonly number[])}
+          />
+        </div>
+      </Showcase>
+
+      <Showcase title="Large" hint="size=&quot;lg&quot;: a 28px thumb for a scale that is the screen's main question, such as the effort a session took.">
+        <div className="max-w-md">
+          <div className="mb-1 flex items-center justify-between">
+            <Label>Session effort</Label>
+            <span className="text-sm font-semibold tabular-nums">{sessionEffort}/10</span>
+          </div>
+          <Slider
+            aria-label="Session effort"
+            min={1}
+            max={10}
+            size="lg"
+            value={sessionEffort}
+            onValueChange={(value) => setSessionEffort(value as number)}
           />
         </div>
       </Showcase>
