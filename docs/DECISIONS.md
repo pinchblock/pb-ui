@@ -380,3 +380,20 @@ MobileTabBar:
 
 GUARDRAILS.md carries the rule change; pb-app mirrors it in its web
 scope guide.
+
+## 2026-12-09: split steppers for the runner's number fields
+
+The approved athlete flow prototype logs each number on two separate
+large buttons with the value between them, not on the joined bordered
+control. Decision (Jaak, through the prototype), an addition to
+NumberField:
+
+- `variant="split"` draws the steppers as round buttons as tall as the
+  field (56px at `2xl`) on the secondary surface, the value between them
+  at a fixed width so the buttons do not move, and no shared border.
+  The group hugs its content so the label sits beside it. A value that
+  opens a NumberPad gets a border so it reads as tappable.
+- The default `joined` variant is untouched for forms.
+
+The prototype draws the buttons as rounded squares; they are round here
+because buttons are always fully rounded (GUARDRAILS.md).

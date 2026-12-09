@@ -27,6 +27,28 @@ export default function NumberFieldPage() {
       </Showcase>
 
       <Showcase
+        title="Split"
+        hint="variant=&quot;split&quot; for focus screens such as the workout runner: separate round steppers as tall as the field, the value between them at a fixed width, no shared border. The group hugs its content, so the label can sit beside it. A value with onInputClick (it opens a NumberPad) gets a border so it reads as tappable."
+      >
+        <div className="max-w-sm space-y-3">
+          {(["md", "xl", "2xl"] as const).map((fieldSize) => (
+            <div className="flex items-center justify-between gap-3 rounded-md border border-border bg-card p-3" key={fieldSize}>
+              <span className="font-medium">Reps ({fieldSize})</span>
+              <NumberField variant="split" size={fieldSize} defaultValue={8} min={0} aria-label={`Reps (${fieldSize})`} />
+            </div>
+          ))}
+          <div className="flex items-center justify-between gap-3 rounded-md border border-border bg-card p-3">
+            <span className="font-medium">Weight, kg</span>
+            <NumberField variant="split" size="2xl" defaultValue={20} min={0} step={2.5} onInputClick={() => undefined} aria-label="Weight in kilograms" />
+          </div>
+          <div className="flex items-center justify-between gap-3 rounded-md border border-border bg-card p-3">
+            <span className="font-medium">Invalid</span>
+            <NumberField variant="split" size="2xl" defaultValue={999} aria-invalid aria-label="Invalid split example" />
+          </div>
+        </div>
+      </Showcase>
+
+      <Showcase
         title="Format"
         hint="format takes Intl.NumberFormatOptions: units and currencies parse and round-trip while the value stays a plain number."
       >

@@ -17,20 +17,30 @@ import { cn } from "../../lib/cn.ts"
  * and `aria-invalid` here (they are forwarded to the inner input).
  * Keyboard: arrows step, shift+arrow steps by largeStep, Home/End
  * jump to min/max.
+ *
+ * variant="split" lays the control out for a focus screen (the guided
+ * workout runner): two separate round stepper buttons with the value
+ * between them and no shared border, so each target is a full button
+ * a thumb can hit without looking. The group hugs its content instead
+ * of filling the row.
  */
 export const numberFieldGroupVariants = cva(
-  cn(
-    "flex w-full min-w-0 items-stretch overflow-hidden rounded-md border border-input bg-input-background",
-    "transition-[border-color,background-color,box-shadow] duration-(--duration-fast) ease-(--ease-out)",
-    /* The inner input suppresses its own outline, so the group carries
-       the visible focus indicator: a real ring, not just a border tint. */
-    "focus-within:border-ring focus-within:ring-2 focus-within:ring-ring",
-    "hover:not-focus-within:border-border-strong",
-    "data-disabled:pointer-events-none data-disabled:opacity-50",
-    "data-invalid:border-destructive has-aria-invalid:border-destructive",
-  ),
+  "flex data-disabled:pointer-events-none data-disabled:opacity-50",
   {
     variants: {
+      variant: {
+        joined: cn(
+          "w-full min-w-0 items-stretch overflow-hidden rounded-md border border-input bg-input-background",
+          "transition-[border-color,background-color,box-shadow] duration-(--duration-fast) ease-(--ease-out)",
+          /* The inner input suppresses its own outline, so the group carries
+             the visible focus indicator: a real ring, not just a border tint. */
+          "focus-within:border-ring focus-within:ring-2 focus-within:ring-ring",
+          "hover:not-focus-within:border-border-strong",
+          "data-invalid:border-destructive has-aria-invalid:border-destructive",
+        ),
+        /* Split: the value carries its own focus ring and invalid border. */
+        split: "w-auto items-center gap-1",
+      },
       size: {
         sm: "h-8",
         md: "h-9",
@@ -40,6 +50,7 @@ export const numberFieldGroupVariants = cva(
       },
     },
     defaultVariants: {
+      variant: "joined",
       size: "md",
     },
   },
@@ -48,14 +59,18 @@ export const numberFieldGroupVariants = cva(
 /** Steppers hold a w-9 touch floor in sm/md and are square with the field from lg up. */
 export const numberFieldButtonVariants = cva(
   cn(
-    "flex shrink-0 items-center justify-center text-muted-foreground select-none",
+    "flex shrink-0 items-center justify-center select-none",
     "transition-[background-color,color] duration-(--duration-fast) ease-(--ease-out)",
-    "hover:bg-muted hover:text-foreground",
     "disabled:pointer-events-none disabled:opacity-50",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   ),
   {
     variants: {
+      variant: {
+        joined: "text-muted-foreground hover:bg-muted hover:text-foreground",
+        /* Split steppers are round buttons as tall as the field, so they stay square. */
+        split: "h-full rounded-full bg-secondary text-secondary-foreground hover:bg-muted",
+      },
       size: {
         sm: "w-9",
         md: "w-9",
@@ -64,7 +79,9 @@ export const numberFieldButtonVariants = cva(
         "2xl": "w-14 [&_svg:not([class*='size-'])]:size-5",
       },
     },
+    compoundVariants: [{ variant: "split", size: "sm", className: "w-8" }],
     defaultVariants: {
+      variant: "joined",
       size: "md",
     },
   },
@@ -76,6 +93,15 @@ const inputSizeClasses = {
   lg: "px-3 text-sm",
   xl: "px-3 text-base",
   "2xl": "px-3 text-xl font-semibold",
+} as const
+
+/** Split values have a fixed width so the steppers do not move as the number grows. */
+const splitInputSizeClasses = {
+  sm: "w-10 text-xs",
+  md: "w-12 text-sm",
+  lg: "w-14 text-base",
+  xl: "w-16 text-xl font-semibold",
+  "2xl": "w-19 text-3xl font-bold",
 } as const
 
 export interface NumberFieldProps
@@ -107,6 +133,7 @@ export interface NumberFieldProps
 export function NumberField({
   className,
   size,
+  variant,
   placeholder,
   "aria-label": ariaLabel,
   "aria-invalid": ariaInvalid,
@@ -115,9 +142,11 @@ export function NumberField({
   onInputClick,
   ...props
 }: NumberFieldProps) {
+  const split = variant === "split"
+  const sizeKey = size ?? "md"
   return (
-    <BaseNumberField.Root className={cn("w-full min-w-0", className)} {...props}>
-      <BaseNumberField.Group className={numberFieldGroupVariants({ size })}>
+    <BaseNumberField.Root className={cn(split ? "w-auto shrink-0" : "w-full min-w-0", className)} {...props}>
+      <BaseNumberField.Group className={numberFieldGroupVariants({ size, variant })}>
         {scrub && (
           /* Value scrub, not reorder drag: ew-resize is the platform cursor for it. */
           <BaseNumberField.ScrubArea className="flex shrink-0 cursor-ew-resize touch-none items-center border-e border-input px-1.5 text-faint-foreground">
@@ -127,7 +156,7 @@ export function NumberField({
         {/* Base UI labels the steppers (Decrease/Increase) and keeps them
             out of the tab order; keyboard users step with the arrow keys. */}
         <BaseNumberField.Decrement
-          className={cn(numberFieldButtonVariants({ size }), "border-e border-input")}
+          className={cn(numberFieldButtonVariants({ size, variant }), !split && "border-e border-input")}
         >
           <Minus aria-hidden />
         </BaseNumberField.Decrement>
@@ -138,14 +167,22 @@ export function NumberField({
           inputMode={inputMode}
           onClick={onInputClick}
           className={cn(
-            "h-full w-full min-w-0 flex-1 bg-transparent text-center tabular-nums text-foreground",
+            "h-full bg-transparent text-center tabular-nums text-foreground",
             "placeholder:text-faint-foreground",
             "outline-none focus-visible:outline-none",
-            inputSizeClasses[size ?? "md"],
+            split
+              ? cn(
+                  "shrink-0 rounded-md px-0 focus-visible:ring-2 focus-visible:ring-ring",
+                  "aria-invalid:border aria-invalid:border-destructive",
+                  /* A value that opens a NumberPad reads as tappable. */
+                  onInputClick && "border border-input bg-input-background",
+                  splitInputSizeClasses[sizeKey],
+                )
+              : cn("w-full min-w-0 flex-1", inputSizeClasses[sizeKey]),
           )}
         />
         <BaseNumberField.Increment
-          className={cn(numberFieldButtonVariants({ size }), "border-s border-input")}
+          className={cn(numberFieldButtonVariants({ size, variant }), !split && "border-s border-input")}
         >
           <Plus aria-hidden />
         </BaseNumberField.Increment>
